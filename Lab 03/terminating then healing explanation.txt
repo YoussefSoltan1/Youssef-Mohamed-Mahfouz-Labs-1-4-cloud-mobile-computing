@@ -1,0 +1,2 @@
+When a Pod is deleted Kubernetes automatically creates a new one to maintain the desired number of replicas
+This behavior is called self-healing and is part of the reconciliation process

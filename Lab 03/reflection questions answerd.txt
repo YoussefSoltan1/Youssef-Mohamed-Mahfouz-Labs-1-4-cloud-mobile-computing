@@ -1,0 +1,40 @@
+1-why do namespaces alone not guarantee fair resource use?
+
+namespaces provide isolation by separating what each container can see (processes, network, filesystem) but they do not control how much resources a container can consume
+a container can still use excessive CPU or memory even if it is isolated therefore namespaces alone do not guarantee fair resource usage
+
+2-wow do cgroups improve cluster stability?
+
+cgroups enforce limits on resource usage such as CPU and memory
+they prevent a single container from consuming all available resources which protects other containers and ensures overall system stability
+
+3-why is Docker image layering important for large-scale orchestration?
+
+docker images are built in layers allowing reuse of unchanged layers across builds
+this improves build speed reduces storage usage and enables efficient caching
+in large-scale systems this significantly reduces deployment time and bandwidth usage
+
+4-what does Kubernetes mean by desired state?
+
+the desired state is the configuration defined by the user, such as the number of replicas or application setup.
+kubernetes continuously monitors the actual state and automatically adjusts it to match the desired state.
+
+5-how is self-healing different from traditional manual operations?
+
+in traditional systems failures require manual intervention to restart services
+in kubernetes failures are detected automatically and the system recreates or restarts components without human involvement
+this automatic recovery is known as self-healing
+
+6-why are readiness and liveness probes not interchangeable?
+
+readiness probes determine whether the application is ready to receive traffic
+liveness probes determine whether the application is still running correctly
+
+if a readiness probe fails, the container is removed from service traffic
+if a liveness probe fails the container is restarted
+therefore they serve different purposes and are not interchangeable
+
+7-what is one limitation of observing scheduling in a single-node kind cluster compared with a real multi-node cluster?
+
+in a single-node cluster all Pods are scheduled on the same node, so real scheduling decisions cannot be observed
+there is no true distribution fault tolerance or load balancing across multiple nodes which limits the realism compared to a multi-node cluster

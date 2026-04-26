@@ -1,0 +1,7 @@
+The container has its own 
+hostname 
+process list 
+network interface due to namespaces
+Inside the container the main process appears as PID 1 because of the PID namespace isolation
+The /proc/1/cgroup output shows that the process is part of a Docker container which is controlled using cgroups
+The mount output shows an overlay filesystem which is used by Docker for image layering and isolation

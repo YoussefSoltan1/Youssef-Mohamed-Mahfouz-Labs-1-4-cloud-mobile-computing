@@ -1,0 +1,51 @@
+1-which parts of this lab show the benefits of microservices over a monolith?
+
+the lab demonstrates microservices benefits through service separation and independent deployment
+each service product-service and order-service runs independently in its own container
+
+this allows:
+
+-independent scaling and deployment
+-easier maintenance and updates
+-separation of concerns
+
+for example product-service can be modified or restarted without directly affecting the internal logic of order-service
+
+2-which new complexities were introduced by splitting the system into two services?
+
+splitting the system introduced additional complexity such as:
+
+-service-to-service communication over the network
+-dependency between services (order-service depends on product-service)
+-configuration management using environment variables
+-handling failures and timeouts
+
+unlike a monolith where function calls are internal microservices require network communication which is more complex and error-prone
+
+3-what would break if network latency increased or one service became slow?
+
+since the system uses synchronous communication any delay in product-service directly affects order-service
+
+if latency increases:
+
+-order-service will respond slower
+-requests may timeout
+
+if product-service becomes unavailable:
+
+-order-service cannot process requests
+-it returns an error (HTTP 503)
+
+this shows how tightly coupled synchronous microservices can propagate failures
+
+4-which 12-factor app principles are visible in this implementation?
+
+several 12-factor principles are applied:
+
+-config: environment variables are used (PRODUCT_SERVICE_URL) instead of hardcoding values
+-processes: services are stateless and can be restarted without data loss
+-port binding: each service exposes its own port
+-disposability: services can start and stop quickly
+-isolation: each service runs in its own container
+
+these practices improve portability, scalability, and maintainability
